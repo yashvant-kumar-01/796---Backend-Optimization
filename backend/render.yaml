@@ -1,0 +1,47 @@
+# ─────────────────────────────────────────────
+# render.yaml — Deploy Backend to Render.com
+# Task 796: Deploy Backend Server to Render/EC2
+# ─────────────────────────────────────────────
+services:
+  - type: web
+    name: backend-optimization
+    runtime: node
+    region: oregon          # Use: oregon, frankfurt, singapore, ohio
+    plan: free              # Change to: starter, standard, pro for production
+
+    # Build & Start
+    buildCommand: npm install
+    startCommand: node server.js
+
+    # Health Check (Render pings this to verify the server is up)
+    healthCheckPath: /api/health
+
+    # Auto-deploy on push to main branch
+    autoDeploy: true
+
+    # Environment Variables
+    # Set these in Render Dashboard > Environment tab
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000          # Render auto-assigns, but set as fallback
+      - key: MONGO_URI
+        sync: false           # Mark as secret — set manually in dashboard
+      - key: JWT_SECRET
+        sync: false           # Mark as secret — set manually in dashboard
+      - key: JWT_EXPIRE
+        value: 30d
+      - key: FRONTEND_URL
+        value: https://your-frontend.vercel.app   # Update with your Vercel URL
+
+# ─────────────────────────────────────────────
+# DEPLOYMENT STEPS FOR RENDER:
+# ─────────────────────────────────────────────
+# 1. Push this repo to GitHub
+# 2. Go to https://dashboard.render.com → New → Web Service
+# 3. Connect your GitHub repo
+# 4. Render auto-detects render.yaml
+# 5. Set MONGO_URI and JWT_SECRET manually in Environment tab
+# 6. Click "Deploy" — your server is live!
+# 7. Your URL: https://backend-optimization.onrender.com

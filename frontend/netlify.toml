@@ -1,0 +1,56 @@
+# ─────────────────────────────────────────────
+# netlify.toml — Deploy Frontend to Netlify
+# Task 796: Deploy Frontend to Netlify/Vercel
+# ─────────────────────────────────────────────
+
+[build]
+  base    = "frontend"
+  command = "npm run build"
+  publish = "build"
+
+[build.environment]
+  NODE_VERSION = "18"
+  # Set REACT_APP_API_URL in Netlify Dashboard → Site Settings → Environment Variables
+
+# SPA Routing — redirect all routes to index.html
+[[redirects]]
+  from   = "/*"
+  to     = "/index.html"
+  status = 200
+
+[dev]
+  command = "npm start"
+  port    = 3000
+
+# ─────────────────────────────────────────────
+# NETLIFY DEPLOYMENT STEPS:
+# ─────────────────────────────────────────────
+# 1. Push frontend folder to GitHub
+# 2. Go to https://app.netlify.com → Import from Git
+# 3. Select your repo and set:
+#    - Base directory: frontend
+#    - Build command: npm run build
+#    - Publish directory: frontend/build
+# 4. Add Environment Variable:
+#    REACT_APP_API_URL = https://backend-optimization.onrender.com/api
+# 5. Click Deploy!
+# ─────────────────────────────────────────────
+
+# ─────────────────────────────────────────────
+# VERCEL DEPLOYMENT STEPS:
+# ─────────────────────────────────────────────
+# Option A: Via Vercel CLI
+#   npm i -g vercel
+#   cd frontend
+#   vercel --prod
+#
+# Option B: Via vercel.json (create in frontend folder):
+# {
+#   "buildCommand": "npm run build",
+#   "outputDirectory": "build",
+#   "framework": "create-react-app",
+#   "env": {
+#     "REACT_APP_API_URL": "https://backend-optimization.onrender.com/api"
+#   },
+#   "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+# }
