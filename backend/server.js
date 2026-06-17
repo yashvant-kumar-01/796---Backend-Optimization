@@ -22,8 +22,16 @@ app.use(compression());               // Gzip compress all responses
 // ─────────────────────────────────────────────
 // 2. CORS CONFIGURATION
 // ─────────────────────────────────────────────
+const allowedOrigins = [
+  'http://localhost:3000',
+  'https://796-backend-optimization.vercel.app',
+];
+if (process.env.FRONTEND_URL) {
+  allowedOrigins.push(process.env.FRONTEND_URL);
+}
+
 app.use(cors({
-  origin: process.env.FRONTEND_URL || 'http://localhost:3000',
+  origin: allowedOrigins,
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH'],
   allowedHeaders: ['Content-Type', 'Authorization']
