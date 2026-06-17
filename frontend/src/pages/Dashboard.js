@@ -19,11 +19,11 @@ function Dashboard() {
   }, []);
 
   const rateLimiters = [
-    { name: 'Global',  route: '/api/*',      limit: '200 req / 15 min',  purpose: 'All API routes' },
-    { name: 'Auth',    route: '/api/auth/',   limit: '10 req / 15 min',   purpose: 'Brute-force protection' },
-    { name: 'Search',  route: '/api/search/', limit: '30 req / 1 min',    purpose: 'Prevent scraping' },
-    { name: 'API v1',  route: '/api/v1/',     limit: '100 req / 10 min',  purpose: 'General endpoints' },
-    { name: 'Upload',  route: '/api/upload/', limit: '20 req / 1 hour',   purpose: 'File upload abuse' },
+    { name: 'Global',  route: '/api/*',      limit: '5 req / 15 min',  purpose: 'All API routes' },
+    { name: 'Auth',    route: '/api/auth/',   limit: '5 req / 15 min',  purpose: 'Brute-force protection' },
+    { name: 'Search',  route: '/api/search/', limit: '5 req / 1 min',   purpose: 'Prevent scraping' },
+    { name: 'API v1',  route: '/api/v1/',     limit: '5 req / 10 min',  purpose: 'General endpoints' },
+    { name: 'Upload',  route: '/api/upload/', limit: '5 req / 1 hour',  purpose: 'File upload abuse' },
   ];
 
   const indexes = [

@@ -25,7 +25,7 @@ function SearchPage() {
       setTimeTaken(Date.now() - start);
     } catch (err) {
       if (err.response?.status === 429) {
-        setError('⚠️ Search rate limit hit! Max 30 searches/minute. Please wait.');
+        setError('⚠️ Search rate limit hit! Max 5 searches/minute. Please wait.');
       } else {
         setError(err.response?.data?.message || 'Search failed.');
       }
@@ -42,7 +42,7 @@ function SearchPage() {
       </p>
 
       <div className="alert alert-info" style={{ fontSize: '0.85rem' }}>
-        🛡️ <strong>Rate Limited:</strong> Max 30 searches/minute to prevent abuse
+        🛡️ <strong>Rate Limited:</strong> Max 5 searches/minute to prevent abuse
         &nbsp;·&nbsp; ⚡ <strong>Optimized:</strong> MongoDB text index with relevance scoring
       </div>
 
