@@ -16,7 +16,7 @@ const rateLimitResponse = (message, retryAfter = 60) => ({
 // ─────────────────────────────────────────────
 const globalRateLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,   // 15 minutes
-  max: 200,                    // 200 requests per window
+  max: 5,                      // 5 requests per window
   standardHeaders: true,
   legacyHeaders: false,
   message: rateLimitResponse(
@@ -35,7 +35,7 @@ const globalRateLimiter = rateLimit({
 // ─────────────────────────────────────────────
 const authRateLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,   // 15 minutes
-  max: 10,                     // Only 10 auth attempts
+  max: 5,                      // Only 5 auth attempts
   standardHeaders: true,
   legacyHeaders: false,
   skipSuccessfulRequests: true, // Don't count successful logins
@@ -51,7 +51,7 @@ const authRateLimiter = rateLimit({
 // ─────────────────────────────────────────────
 const searchRateLimiter = rateLimit({
   windowMs: 1 * 60 * 1000,    // 1 minute window
-  max: 30,                     // 30 searches per minute
+  max: 5,                      // 5 searches per minute
   standardHeaders: true,
   legacyHeaders: false,
   message: rateLimitResponse(
@@ -65,7 +65,7 @@ const searchRateLimiter = rateLimit({
 // ─────────────────────────────────────────────
 const apiRateLimiter = rateLimit({
   windowMs: 10 * 60 * 1000,   // 10 minutes
-  max: 100,
+  max: 5,                      // 5 requests per 10 minutes
   standardHeaders: true,
   legacyHeaders: false,
   message: rateLimitResponse(
@@ -80,7 +80,7 @@ const apiRateLimiter = rateLimit({
 // ─────────────────────────────────────────────
 const uploadRateLimiter = rateLimit({
   windowMs: 60 * 60 * 1000,   // 1 hour
-  max: 20,
+  max: 5,                      // 5 uploads per hour
   standardHeaders: true,
   legacyHeaders: false,
   message: rateLimitResponse(
