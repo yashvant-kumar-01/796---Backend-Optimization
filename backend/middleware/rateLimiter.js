@@ -24,8 +24,8 @@ const globalRateLimiter = rateLimit({
     900
   ),
   skip: (req) => {
-    // Skip rate limiting for health checks
-    return req.path === '/api/health';
+    // req.path strips the /api prefix since middleware is mounted at /api/
+    return req.path === '/health';
   }
 });
 

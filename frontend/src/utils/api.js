@@ -24,7 +24,8 @@ API.interceptors.response.use(
       window.location.href = '/login';
     }
     if (error.response?.status === 429) {
-      alert('⚠️ Too many requests! Please wait before trying again.');
+      // 429 handled silently — individual components show inline error messages
+      console.warn('⚠️ Rate limit hit (429). Please wait before retrying.');
     }
     return Promise.reject(error);
   }
