@@ -2,7 +2,7 @@ import axios from 'axios';
 
 const API = axios.create({
   baseURL: process.env.REACT_APP_API_URL || 'http://localhost:5000/api',
-  timeout: 10000,
+  timeout: 60000, // 60 seconds to allow for Render free tier cold starts
 });
 
 // Request interceptor — attach JWT token
